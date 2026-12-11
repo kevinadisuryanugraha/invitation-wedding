@@ -71,7 +71,7 @@ export default function HeroStage({ tier }: HeroStageProps) {
           width={1344}
           height={768}
           fetchPriority="high"
-          className="h-full w-full scale-105 object-cover object-[center_35%] opacity-48"
+          className="h-full w-full scale-105 object-cover object-[44%_45%] opacity-48"
         />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(26,18,6,0.72)_0%,rgba(20,13,4,0.78)_54%,rgba(13,7,2,0.95)_100%)]" />
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--primary-dark)]/80 via-transparent to-[var(--primary-dark)]" />
