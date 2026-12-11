@@ -1,0 +1,603 @@
+{
+ "320x568": {
+  "hero": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "countdown": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "ayat": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "blockquote.mt-6 text-sm italic leading-relaxed text-[var(--primary-dark \"“Dan di antara tanda-tanda (kebesaran)-N\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 22
+    }
+   ]
+  },
+  "events": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "a.inline-flex min-h-[46px] w-full items-center justify-center  \"Buka Google Maps Resepsi\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 23,
+     "oy": 9
+    }
+   ]
+  },
+  "profil": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "h3.mt-3 font-display-couple text-3xl italic font-semibold text- \"Kevin Adisurya Nugraha\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 23,
+     "oy": 41
+    }
+   ]
+  },
+  "galeri": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "button.block w-full text-left focus-visible:outline-none focus-visi \"Adegan 01Babak I: Ijab Kabul Putih SuciD\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 41,
+     "oy": 48
+    },
+    {
+     "type": "overlap",
+     "a": "p.mt-2 text-sm leading-relaxed text-[var(--accent-cream)]/85 \"Di bawah cahaya pagi Masjid Jami' Ar-Rau\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 21,
+     "oy": 35
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    }
+   ]
+  },
+  "rsvp": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "h3.font-heading-section text-2xl font-medium text-[var(--primar \"Doa & Ucapan Restu\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 22
+    }
+   ]
+  },
+  "amplop": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "button.mt-6 inline-flex min-h-[48px] w-full items-center justify-ce \"Salin Nomor\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 23,
+     "oy": 11
+    }
+   ]
+  },
+  "lokasi": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "h3.mt-2 font-heading-section text-xl font-medium text-[var(--ac \"Rumah Pernikahan (No. 56) (Gang Blaum · \"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 8
+    },
+    {
+     "type": "overlap",
+     "a": "p.mt-2 text-sm leading-relaxed text-[var(--accent-cream)]/85 \"Jl. Penggilingan Baru Gg. Blaum No. 56, \"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 32
+    }
+   ]
+  },
+  "penutup": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "p.mt-10 text-xs tracking-[0.14em] text-[var(--accent-cream)]/7 \"26 Desember 2026 · Kramat Jati, Jakarta \"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 48,
+     "oy": 7
+    }
+   ]
+  },
+  "splash": {
+   "missing": false,
+   "cardTop": 3,
+   "cardBottom": 566,
+   "vh": 568,
+   "btnBottom": 481,
+   "clippedBottom": false,
+   "btnVisible": true
+  }
+ },
+ "360x740": {
+  "hero": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "countdown": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "ayat": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "p.mt-4 text-xs font-semibold uppercase tracking-[0.2em] text-[ \"(Q.S. Ar-Rum: 21)\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 16
+    }
+   ]
+  },
+  "events": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "img.animate-character-idle block h-auto w-full rounded-xl object \"Ilustrasi anime-editorial karakter penga\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 20,
+     "oy": 48
+    }
+   ]
+  },
+  "profil": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "p.mt-1.5 text-sm font-medium text-[var(--primary-dark)]/90 sm: \"Bpk. Tomi Hermanto & Ibu Ati Nurhayati\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 23,
+     "oy": 5
+    }
+   ]
+  },
+  "galeri": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "button.min-h-[44px] rounded-lg px-4 text-xs font-medium uppercase t \"Babak 3\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 37,
+     "oy": 33
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    }
+   ]
+  },
+  "rsvp": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "input.mt-2 w-full min-h-[48px] rounded-xl border border-[#8E6F24]/ \"\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 6
+    },
+    {
+     "type": "overlap",
+     "a": "label.block text-xs font-semibold uppercase tracking-[0.16em] text \"Untaian Doa & Ucapan *\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 16
+    }
+   ]
+  },
+  "amplop": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "button.mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-xl  \"Tutup Kartu Amplop\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 4,
+     "oy": 10
+    }
+   ]
+  },
+  "lokasi": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "a.mt-5 inline-flex min-h-[46px] w-full items-center justify-ce \"Peta Rumah Resepsi\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 30
+    }
+   ]
+  },
+  "penutup": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "splash": {
+   "missing": false,
+   "cardTop": 97,
+   "cardBottom": 644,
+   "vh": 740,
+   "btnBottom": 575,
+   "clippedBottom": false,
+   "btnVisible": true
+  }
+ },
+ "390x844": {
+  "hero": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "countdown": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "ayat": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "events": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "h3.mt-4 font-display-couple text-4xl italic font-semibold text- \"Resepsi Pernikahan\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 23,
+     "oy": 7
+    }
+   ]
+  },
+  "profil": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "galeri": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "button.min-h-[44px] rounded-lg px-4 text-xs font-medium uppercase t \"Babak 3\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 22,
+     "oy": 10
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    }
+   ]
+  },
+  "rsvp": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "textarea.mt-2 w-full rounded-xl border border-[#8E6F24]/50 bg-white p \"\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 48
+    }
+   ]
+  },
+  "amplop": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "lokasi": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "penutup": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "splash": {
+   "missing": false,
+   "cardTop": 184,
+   "cardBottom": 660,
+   "vh": 844,
+   "btnBottom": 591,
+   "clippedBottom": false,
+   "btnVisible": true
+  }
+ },
+ "430x932": {
+  "hero": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "countdown": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "ayat": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "events": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "img.animate-character-idle block h-auto w-full rounded-xl object \"Ilustrasi anime-editorial karakter penga\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 20,
+     "oy": 48
+    }
+   ]
+  },
+  "profil": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "galeri": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    }
+   ]
+  },
+  "rsvp": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "textarea.mt-2 w-full rounded-xl border border-[#8E6F24]/50 bg-white p \"\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 48
+    }
+   ]
+  },
+  "amplop": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "lokasi": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "penutup": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "splash": {
+   "missing": false,
+   "cardTop": 228,
+   "cardBottom": 704,
+   "vh": 932,
+   "btnBottom": 635,
+   "clippedBottom": false,
+   "btnVisible": true
+  }
+ },
+ "480x900": {
+  "hero": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "countdown": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "ayat": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "events": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "img.animate-character-idle block h-auto w-full rounded-xl object \"Ilustrasi anime-editorial karakter penga\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 20,
+     "oy": 48
+    }
+   ]
+  },
+  "profil": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "galeri": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    }
+   ]
+  },
+  "rsvp": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "label.block text-xs font-semibold uppercase tracking-[0.16em] text \"Nama Pengirim *\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 16
+    },
+    {
+     "type": "overlap",
+     "a": "input.mt-2 w-full min-h-[48px] rounded-xl border border-[#8E6F24]/ \"\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 27,
+     "oy": 10
+    }
+   ]
+  },
+  "amplop": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "lokasi": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "penutup": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "splash": {
+   "missing": false,
+   "cardTop": 212,
+   "cardBottom": 688,
+   "vh": 900,
+   "btnBottom": 619,
+   "clippedBottom": false,
+   "btnVisible": true
+  }
+ },
+ "desktop-1280": {
+  "hero": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "countdown": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "ayat": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "events": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "profil": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "galeri": {
+   "pageOverflow": 0,
+   "findings": [
+    {
+     "type": "overlap",
+     "a": "button.absolute right-5 top-1/2 z-20 hidden h-12 w-12 -translate-y- \"\"",
+     "b": "button.block w-full text-left focus-visible:outline-none focus-visi \"Adegan 02Babak II: Malam Agung Adat Jawa\"",
+     "ox": 48,
+     "oy": 48
+    },
+    {
+     "type": "overlap",
+     "a": "button.absolute right-5 top-1/2 z-20 hidden h-12 w-12 -translate-y- \"\"",
+     "b": "img.h-full w-full object-cover object-center \"Ilustrasi semi-realis karakter pengantin\"",
+     "ox": 48,
+     "oy": 48
+    },
+    {
+     "type": "overlap",
+     "a": "button.block w-full text-left focus-visible:outline-none focus-visi \"Adegan 02Babak II: Malam Agung Adat Jawa\"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 48,
+     "oy": 48
+    },
+    {
+     "type": "overlap",
+     "a": "p.mt-2 text-sm leading-relaxed text-[var(--accent-cream)]/85 \"Dalam keagungan beludru hitam berbordir \"",
+     "b": "button.fixed bottom-5 right-5 z-40 flex h-12 w-12 items-center just \"\"",
+     "ox": 48,
+     "oy": 39
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    },
+    {
+     "type": "btn-tiny",
+     "el": "button \"\"",
+     "w": 42
+    }
+   ]
+  },
+  "rsvp": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "amplop": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "lokasi": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "penutup": {
+   "pageOverflow": 0,
+   "findings": []
+  },
+  "splash": {
+   "missing": false,
+   "cardTop": 148,
+   "cardBottom": 652,
+   "vh": 800,
+   "btnBottom": 575,
+   "clippedBottom": false,
+   "btnVisible": true
+  }
+ }
+}

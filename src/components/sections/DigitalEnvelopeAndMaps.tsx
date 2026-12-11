@@ -156,12 +156,12 @@ export default function DigitalEnvelopeAndMaps({
                     {copiedBank ? (
                       <>
                         <Check aria-hidden="true" className="h-4 w-4" />
-                        <span>Nomor Berhasil Disalin!</span>
+                        <span>Nomor Tersalin!</span>
                       </>
                     ) : (
                       <>
                         <Copy aria-hidden="true" className="h-4 w-4" />
-                        <span>Salin Nomor Rekening</span>
+                        <span>Salin Nomor</span>
                       </>
                     )}
                   </button>
@@ -217,10 +217,10 @@ export default function DigitalEnvelopeAndMaps({
                 href={akad.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
+                className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
               >
                 <MapPin aria-hidden="true" className="h-4 w-4" />
-                <span>Buka Peta Akad Nikah</span>
+                <span>Peta Akad Nikah</span>
               </a>
             </div>
 
@@ -241,10 +241,10 @@ export default function DigitalEnvelopeAndMaps({
                 href={resepsi.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
+                className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
               >
                 <MapPin aria-hidden="true" className="h-4 w-4" />
-                <span>Buka Peta Rumah Resepsi</span>
+                <span>Peta Rumah Resepsi</span>
               </a>
             </div>
           </div>

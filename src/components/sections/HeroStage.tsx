@@ -124,7 +124,7 @@ export default function HeroStage({ tier }: HeroStageProps) {
 
             <h1
               data-hero-title
-              className="mt-4 font-display-couple text-6xl italic font-semibold leading-[1.02] tracking-wide text-[var(--primary-gold-bright)] drop-shadow-[0_10px_32px_rgba(0,0,0,0.85)] sm:text-7xl lg:text-[6.25rem]"
+              className="mt-4 font-display-couple text-[length:clamp(2.5rem,13.5vw,3.75rem)] italic font-semibold leading-[1.02] tracking-wide text-[var(--primary-gold-bright)] drop-shadow-[0_10px_32px_rgba(0,0,0,0.85)] sm:text-7xl lg:text-[6.25rem]"
             >
               {WEDDING_CONFIG.couple.displayOrder}
             </h1>

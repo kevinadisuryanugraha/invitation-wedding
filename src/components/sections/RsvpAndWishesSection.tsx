@@ -175,10 +175,10 @@ export default function RsvpAndWishesSection() {
 
             <button
               type="submit"
-              className="mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[var(--primary-dark)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--primary-gold-bright)] shadow-lg transition hover:bg-[var(--surface-elevated)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5E1A]"
+              className="mt-7 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[var(--primary-dark)] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--primary-gold-bright)] shadow-lg transition hover:bg-[var(--surface-elevated)] active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A5E1A]"
             >
               <Send aria-hidden="true" className="h-4 w-4" />
-              <span>Kirim RSVP via WhatsApp</span>
+              <span>Kirim via WhatsApp</span>
             </button>
           </form>
 

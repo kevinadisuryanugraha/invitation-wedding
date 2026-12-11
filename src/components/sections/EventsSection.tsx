@@ -50,7 +50,7 @@ export default function EventsSection() {
               <KawungCorner className="pointer-events-none absolute right-3 top-3 h-9 w-9 rotate-90 text-[var(--primary-gold)]/70" />
 
               <div>
-                <span className="inline-block rounded-md border border-[var(--primary-gold)]/40 bg-[var(--primary-dark)] px-3 py-1 text-xs uppercase tracking-[0.18em] text-[var(--primary-gold)]">
+                <span className="inline-block rounded-md border border-[var(--primary-gold)]/40 bg-[var(--primary-dark)] px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-[var(--primary-gold)] sm:text-xs sm:tracking-[0.18em]">
                   Acara I: Busana Putih-Putih
                 </span>
 
@@ -130,7 +130,7 @@ export default function EventsSection() {
               <KawungCorner className="pointer-events-none absolute right-3 top-3 h-9 w-9 rotate-90 text-[var(--primary-gold)]/70" />
 
               <div>
-                <span className="inline-block rounded-md border border-[var(--primary-gold)]/40 bg-[var(--accent-maroon)]/65 px-3 py-1 text-xs uppercase tracking-[0.18em] text-[var(--primary-gold-bright)]">
+                <span className="inline-block rounded-md border border-[var(--primary-gold)]/40 bg-[var(--accent-maroon)]/65 px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-[var(--primary-gold-bright)] sm:text-xs sm:tracking-[0.18em]">
                   Acara II: Busana Adat Jawa
                 </span>
 
@@ -241,7 +241,7 @@ export default function EventsSection() {
                 className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-elevated)] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
               >
                 <CalendarPlus aria-hidden="true" className="h-4 w-4" />
-                <span>Simpan ke Google Calendar</span>
+                <span>Google Calendar</span>
               </a>
               <button
                 type="button"
