@@ -9,7 +9,9 @@ interface JasmineParticlesProps {
 
 export default function JasmineParticles({ tier }: JasmineParticlesProps) {
   const petals = useMemo(() => {
-    const count = tier === "high" ? 32 : tier === "mid" ? 14 : 0;
+    // Rendahkan beban raster: kelopak cukup untuk kesan berjatuhan tanpa
+    // membanjiri kompositor (jumlah dulu 32/14, jank di CPU terbatas).
+    const count = tier === "high" ? 20 : tier === "mid" ? 10 : 0;
     return Array.from({ length: count }, (_, idx) => {
       const left = ((idx * 37) % 96) + 2;
       const delay = ((idx * 1.37) % 9).toFixed(2);

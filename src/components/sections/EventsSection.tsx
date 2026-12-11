@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { CalendarPlus, Clock, Download, MapPin, ShieldCheck } from "lucide-react";
 import { WEDDING_CONFIG } from "@/config/wedding";
 import { buildGoogleCalendarUrl, downloadIcsCalendar } from "@/lib/calendar";
@@ -10,6 +11,20 @@ import {
 
 export default function EventsSection() {
   const { akad, resepsi } = WEDDING_CONFIG.events;
+  const idleImagesRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = idleImagesRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        el.classList.toggle("is-idle-paused", !entry.isIntersecting);
+      },
+      { rootMargin: "96px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section className="stage-perspective relative z-20 overflow-hidden bg-[var(--primary-dark)]/70 batik-parang-bg px-4 py-16 sm:px-8 sm:py-24">
@@ -175,7 +190,11 @@ export default function EventsSection() {
         </div>
 
         <div className="preserve-3d mt-12 grid items-center gap-8 rounded-3xl border border-[var(--primary-gold)]/35 bg-[var(--surface-dark)]/95 p-6 sm:p-10 lg:grid-cols-12">
-          <div data-animate-wing="left" className="grid grid-cols-2 gap-3 lg:col-span-6">
+          <div
+            ref={idleImagesRef}
+            data-animate-wing="left"
+            className="grid grid-cols-2 gap-3 lg:col-span-6"
+          >
             <div className="overflow-hidden rounded-2xl border border-[var(--primary-gold)]/45 bg-[var(--primary-dark)] p-1.5 shadow-xl">
               <img
                 src="/images/char-akad.jpg"

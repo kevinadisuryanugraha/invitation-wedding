@@ -139,6 +139,14 @@
 
 .animate-character-idle {
   animation: character-breathe 6.4s ease-in-out infinite;
+  /* Promosi layer tetap agar breathe tidak memicu re-raster tiap frame. */
+  will-change: transform;
+}
+
+/* Dipasang lewat IntersectionObserver pada container: hentikan napas
+   saat section di luar viewport agar compositor tidak bekerja sia-sia. */
+.is-idle-paused .animate-character-idle {
+  animation-play-state: paused !important;
 }
 
 @keyframes petal-drift {
@@ -178,4 +186,15 @@
   .envelope-flap-3d {
     transition: none !important;
   }
+}
+
+/* Target reveal GSAP tetap terpromosi sebagai layer kompositor: hindari
+   churn promosi/demosi layer tiap tween selesai (sumber jank saat scroll
+   melewati banyak elemen berat). */
+[data-animate-wing],
+[data-animate-parchment="rise"],
+[data-countdown-box],
+[data-animate-profile],
+[data-animate-envelope="fold"] {
+  will-change: transform;
 }

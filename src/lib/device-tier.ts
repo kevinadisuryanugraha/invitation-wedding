@@ -14,7 +14,10 @@ export function detectPerformanceTier(): PerformanceTier {
   };
 
   if (nav.connection?.saveData) return "reduced";
-  if (typeof nav.deviceMemory === "number" && nav.deviceMemory < 2) {
+  if (
+    typeof nav.deviceMemory === "number" &&
+    nav.deviceMemory <= 3
+  ) {
     return "mid";
   }
 
@@ -32,8 +35,9 @@ export function detectPerformanceTier(): PerformanceTier {
   if (!hasWebGL) return "mid";
   if (
     typeof navigator.hardwareConcurrency === "number" &&
-    navigator.hardwareConcurrency <= 2
+    navigator.hardwareConcurrency <= 4
   ) {
+    // ≤4 core (mayoritas HP menengah): jalur ringan — tanpa WebGL penuh layar.
     return "mid";
   }
 

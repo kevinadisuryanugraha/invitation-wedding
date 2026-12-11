@@ -36,6 +36,22 @@ npx playwright test                  # smoke + overflow 320–480px + reduced-mo
 
 Lighthouse mobile terakhir: FCP 1.7s · LCP 1.7s · CLS 0 · A11y 100 · BP 100. Bukti: `_bmad-output/qa/`.
 
+### Uji kehalusan scroll (jank)
+
+```bash
+npm run build && node scripts/scroll-jank-probe.mjs          # emulasi Pixel 7 + CPU 4x, tier mid
+HIGH_TIER=1 node scripts/scroll-jank-probe.mjs               # jalur flagship (kanvas 3D 30fps)
+node scripts/cpu-profile-scroll.mjs                          # profil CPU saat scroll
+```
+
+Di HP fisik, bandingkan langsung:
+
+- `/?` — penuh (Lenis + reveal + kanvas 3D sesuai tier)
+- `/?notriggers=1` — tanpa animasi reveal (isolasikan biaya animasi)
+- `/?nolenis=1` — tanpa smooth scroll Lenis
+
+Interaksi 3D saat scroll sengaja dibatasi: reveal kartu sekali-jalan (bukan scrub), kanvas 3D 30fps tanpa MSAA dengan pixel ratio 1.35 di layar sentuh, dan HP ≤4 core / ≤3GB RAM otomatis memakai jalur ringan tanpa WebGL penuh layar.
+
 ## Dokumentasi produk
 
 - `_bmad-output/prd-undangan-shaila-kevin/` — PRD (single source of truth), addendum, rencana arsitektur 3D

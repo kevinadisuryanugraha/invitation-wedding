@@ -42,13 +42,21 @@ export default function WorldStage3D({
       const camera = new THREE.PerspectiveCamera(46, width / height, 0.1, 80);
       camera.position.set(0, 0.4, 8.5);
 
+      const isCoarsePointer =
+        window.matchMedia("(pointer: coarse)").matches;
+
       renderer = new THREE.WebGLRenderer({
         alpha: true,
-        antialias: true,
+        // MSAA di HP layar padat tidak terlihat tapi mahal di raster.
+        antialias: !isCoarsePointer,
         powerPreference: "high-performance",
       });
       renderer.setSize(width, height);
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
+      // HP sentuh: clamp fill-rate — scene gelap & atmosferik, kenaikan
+      // resolusi ini tidak memberi detail yang terlihat.
+      renderer.setPixelRatio(
+        Math.min(window.devicePixelRatio || 1, isCoarsePointer ? 1.35 : 1.75)
+      );
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.15;
       container.appendChild(renderer.domElement);
@@ -293,10 +301,19 @@ export default function WorldStage3D({
 
       const clock = new THREE.Clock();
       let smoothedProgress = 0;
+      // Kanvas 3D dirender 30fps: setengah beban GPU/komposit, lintasan
+      // gerak (kamera, mandala, lentera, bara) tetap identik karena posisi
+      // dihitung dari waktu absolut, bukan delta frame.
+      const FRAME_INTERVAL_S = 1 / 30;
+      let lastRenderTime = -1;
 
       const animate = () => {
         animationFrameId = requestAnimationFrame(animate);
         const t = clock.getElapsedTime();
+        if (lastRenderTime >= 0 && t - lastRenderTime < FRAME_INTERVAL_S) {
+          return;
+        }
+        lastRenderTime = t;
 
         const targetProgress = scrollProgressRef.current;
         smoothedProgress += (targetProgress - smoothedProgress) * 0.22;

@@ -115,27 +115,61 @@ export default function WeddingExperience() {
       };
     }
 
+    // Saklar debug perf: ?nolenis=1 matikan Lenis, ?notriggers=1 matikan
+    // seluruh ScrollTrigger — untuk isolasi biaya scroll di perangkat nyata.
+    const params = new URLSearchParams(window.location.search);
+    const useLenis = !params.has("nolenis");
+    const useTriggers = !params.has("notriggers");
+
     gsap.registerPlugin(ScrollTrigger);
 
-    const lenis = new Lenis({
-      duration: 1.05,
-      smoothWheel: true,
-      touchMultiplier: 1.25,
-    });
-    lenisRef.current = lenis;
+    const lenis = useLenis
+      ? new Lenis({
+          duration: 1.05,
+          smoothWheel: true,
+          touchMultiplier: 1.25,
+        })
+      : null;
+    let rafCallback: ((time: number) => void) | null = null;
+    if (lenis) {
+      lenisRef.current = lenis;
 
-    lenis.on("scroll", (e: { progress: number }) => {
-      updateProgress(Math.min(1, Math.max(0, e.progress || 0)));
-      ScrollTrigger.update();
-    });
+      lenis.on("scroll", (e: { progress: number }) => {
+        updateProgress(Math.min(1, Math.max(0, e.progress || 0)));
+        ScrollTrigger.update();
+      });
 
-    const rafCallback = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    gsap.ticker.add(rafCallback);
-    gsap.ticker.lagSmoothing(0);
+      rafCallback = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+      gsap.ticker.add(rafCallback);
+      gsap.ticker.lagSmoothing(0);
+    }
 
-    const ctx = gsap.context(() => {
+    const ctx =
+      useTriggers
+        ? gsap.context(() => {
+          // Rotasi 3D hanya di gerak masuk (sekali jalan) untuk tier high —
+      // bukan saat scroll. Scroll-scrub 3D memaksa re-raster tekstur besar
+      // tiap frame (jank HP menengah); reveal once membebaskan main thread
+      // sehingga scroll di section berat tetap mulus di semua perangkat.
+      const allow3D = tier === "high";
+
+      const addReveal = (
+        target: gsap.TweenTarget,
+        vars: gsap.TweenVars,
+        trigger: string | Element,
+      ) => {
+        const { rotateX, rotateY, rotateZ, ...base } = vars;
+        gsap.from(target, {
+          ...base,
+          ...(allow3D ? { rotateX, rotateY, rotateZ } : {}),
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: { trigger, start: "top 88%", once: true },
+        });
+      };
+
       const parallaxSpecs: Array<[string, number, number]> = [
         ["l1", 45, 1.04],
         ["l2", 95, 1.08],
@@ -152,34 +186,34 @@ export default function WeddingExperience() {
             trigger: "#hero",
             start: "top top",
             end: "bottom top",
-            scrub: 0.45,
+            scrub: true,
           },
         });
       });
 
       gsap.to('[data-hero-wing="left"]', {
         x: -70,
-        rotateY: 28,
+        rotateY: allow3D ? 28 : 0,
         opacity: 0.08,
         ease: "none",
         scrollTrigger: {
           trigger: "#hero",
           start: "top top",
           end: "bottom top",
-          scrub: 0.45,
+          scrub: true,
         },
       });
 
       gsap.to('[data-hero-wing="right"]', {
         x: 70,
-        rotateY: -28,
+        rotateY: allow3D ? -28 : 0,
         opacity: 0.08,
         ease: "none",
         scrollTrigger: {
           trigger: "#hero",
           start: "top top",
           end: "bottom top",
-          scrub: 0.45,
+          scrub: true,
         },
       });
 
@@ -191,108 +225,75 @@ export default function WeddingExperience() {
       ];
       gsap.utils.toArray<HTMLElement>("[data-countdown-box]").forEach((box, idx) => {
         const cfg = countdownOffsets[idx % countdownOffsets.length];
-        gsap.from(box, {
-          x: cfg.x,
-          y: cfg.y,
-          rotateX: 24,
-          rotateY: cfg.ry,
-          scale: 0.9,
-          opacity: 0.55,
-          ease: "none",
-          scrollTrigger: {
-            trigger: "#countdown",
-            start: "top 95%",
-            end: "top 64%",
-            scrub: 0.45,
+        addReveal(
+          box,
+          {
+            x: cfg.x,
+            y: cfg.y,
+            rotateX: 24,
+            rotateY: cfg.ry,
+            scale: 0.9,
+            opacity: 0.55,
           },
-        });
+          box,
+        );
       });
 
       gsap.utils
         .toArray<HTMLElement>('[data-animate-parchment="rise"]')
         .forEach((el) => {
-          gsap.from(el, {
-            y: 44,
-            rotateX: 14,
-            scale: 0.94,
-            opacity: 0.55,
-            ease: "none",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 95%",
-              end: "top 62%",
-              scrub: 0.45,
+          addReveal(
+            el,
+            {
+              y: 44,
+              rotateX: 14,
+              scale: 0.94,
+              opacity: 0.55,
             },
-          });
+            el,
+          );
         });
 
       gsap.utils.toArray<HTMLElement>("[data-animate-wing]").forEach((wing) => {
         const dir = wing.getAttribute("data-animate-wing") === "right" ? 1 : -1;
-        gsap.from(wing, {
-          x: dir * 56,
-          y: 24,
-          rotateY: dir * -18,
-          opacity: 0.55,
-          ease: "none",
-          scrollTrigger: {
-            trigger: wing,
-            start: "top 95%",
-            end: "top 62%",
-            scrub: 0.45,
+        addReveal(
+          wing,
+          {
+            x: dir * 56,
+            y: 24,
+            rotateY: dir * -18,
+            opacity: 0.55,
           },
-        });
+          wing,
+        );
       });
 
-      gsap.from('[data-animate-profile="left"]', {
-        x: -60,
-        rotateY: 18,
-        opacity: 0.55,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#profil",
-          start: "top 94%",
-          end: "top 60%",
-          scrub: 0.45,
-        },
-      });
-      gsap.from('[data-animate-profile="right"]', {
-        x: 60,
-        rotateY: -18,
-        opacity: 0.55,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#profil",
-          start: "top 94%",
-          end: "top 60%",
-          scrub: 0.45,
-        },
-      });
-      gsap.from('[data-animate-profile="center"]', {
-        scale: 0.45,
-        rotateZ: -35,
-        opacity: 0.25,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#profil",
-          start: "top 92%",
-          end: "top 60%",
-          scrub: 0.45,
-        },
-      });
+      addReveal(
+        '[data-animate-profile="left"]',
+        { x: -60, rotateY: 18, opacity: 0.55 },
+        "#profil",
+      );
+      addReveal(
+        '[data-animate-profile="right"]',
+        { x: 60, rotateY: -18, opacity: 0.55 },
+        "#profil",
+      );
+      addReveal(
+        '[data-animate-profile="center"]',
+        { scale: 0.45, rotateZ: -35, opacity: 0.25 },
+        "#profil",
+      );
 
-      gsap.from('[data-animate-envelope="fold"]', {
-        y: 48,
-        rotateX: 20,
-        scale: 0.93,
-        opacity: 0.55,
-        ease: "none",
-        scrollTrigger: {
-          trigger: "#amplop",
-          start: "top 94%",
-          end: "top 62%",
-          scrub: 0.45,
+      addReveal(
+        '[data-animate-envelope="fold"]',
+        {
+          y: 48,
+          rotateX: 20,
+          scale: 0.93,
+          opacity: 0.55,
         },
-      });
+        "#amplop",
+      );
 
       gsap.from('[data-parallax-footer="reverse"]', {
         y: 80,
@@ -302,10 +303,11 @@ export default function WeddingExperience() {
           trigger: "#penutup",
           start: "top bottom",
           end: "bottom bottom",
-          scrub: 0.45,
+          scrub: true,
         },
       });
-    }, rootRef);
+    }, rootRef)
+        : null;
 
     const refreshId = requestAnimationFrame(() => {
       ScrollTrigger.refresh();
@@ -314,9 +316,11 @@ export default function WeddingExperience() {
     return () => {
       cancelAnimationFrame(refreshId);
       document.removeEventListener("visibilitychange", handleVisibility);
-      ctx.revert();
-      gsap.ticker.remove(rafCallback);
-      lenis.destroy();
+      ctx?.revert();
+      if (lenis && rafCallback) {
+        gsap.ticker.remove(rafCallback);
+        lenis.destroy();
+      }
       lenisRef.current = null;
     };
   }, [isOpened, tier]);
