@@ -1,5 +1,12 @@
 # Rencana Eksekusi Menyeluruh — Undangan Shaila & Kevin (Pasca Revisi R1)
 
+> **Status Eksekusi (2026-12-11, diperbarui):**
+> - Keputusan gerbang FINAL: **G1 = fitur galeri DILEPAS** (anti-spam, keputusan pemilik) — endpoint, storage, rate limit, dan UI galeri dihapus · **G2 = tidak berlaku lagi** (tidak ada unggahan) · **G3 = `*.vercel.app` dulu**, domain kustom pasca-acara.
+> - **Arsitektur kembali ke static export murni** (`output: "export"`) — sesuai janji addendum §1.2: nol server function, nol attack surface backend, nol biaya invocation.
+> - Fase 0 ✅ selesai: repo git terpisah, ESLint flat config (0 error), sampah dihapus, robots.txt pasang.
+> - Fase 1 ✅ selesai (revisi): Playwright device matrix mobile (Pixel 7 + iPhone 13 WebKit), smoke hijau — galeri keluar dari scope.
+> - Masih menunggu dari pemilik: URL vercel.app persis untuk `NEXT_PUBLIC_SITE_URL` (fallback saat ini tebakan `undangan-shaila-kevin.vercel.app`).
+
 - **Tanggal:** 2026-12-11 (H-15 menuju hari-H, Sabtu 26 Desember 2026)
 - **Disusun:** Tim BMAD penuh — Mary (Analyst) · John (PM) · Sally (UX) · Winston (Architect) · Amelia (Dev)
 - **Dasar:** Analisa menyeluruh 2026-12-11 (`team-analysis-2026-12-11.md`) + **Revisi R1: scope perangkat = mobile phone only** (sudah diterapkan ke PRD, addendum, DESIGN.md)

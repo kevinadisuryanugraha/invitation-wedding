@@ -12,7 +12,6 @@ import HeroStage from "@/components/sections/HeroStage";
 import CountdownAndAyat from "@/components/sections/CountdownAndAyat";
 import EventsSection from "@/components/sections/EventsSection";
 import ProfileAndGallery from "@/components/sections/ProfileAndGallery";
-import GuestSelfieGallerySection from "@/components/sections/GuestSelfieGallerySection";
 import RsvpAndWishesSection from "@/components/sections/RsvpAndWishesSection";
 import DigitalEnvelopeAndMaps from "@/components/sections/DigitalEnvelopeAndMaps";
 import AudioFloatingButton from "@/components/ui/AudioFloatingButton";
@@ -387,7 +386,6 @@ export default function WeddingExperience() {
         <CountdownAndAyat />
         <EventsSection />
         <ProfileAndGallery />
-        <GuestSelfieGallerySection onShowToast={showToast} />
         <RsvpAndWishesSection />
         <DigitalEnvelopeAndMaps onShowToast={showToast} />
       </main>

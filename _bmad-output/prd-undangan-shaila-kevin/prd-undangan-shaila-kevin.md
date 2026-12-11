@@ -8,6 +8,8 @@ updated: 2026-12-11
 # PRD: Website Undangan Pernikahan Digital 3D & Scroll Parallax — Shaila & Kevin
 
 > **Revisi R1 — 2026-12-11 (keputusan pemilik acara):** Target perangkat dipersempit dari *semua perangkat* menjadi **mobile phone only** — ponsel Android & iOS, termasuk *in-app browser* WhatsApp dan Instagram. Desktop/laptop keluar dari jaminan kualitas: halaman tetap dapat diakses dengan *graceful degradation* tanpa anggaran QA desktop. Seluruh FR/NFR/SM yang menyebut desktop/laptop/viewport di atas 480px telah disesuaikan pada revisi ini.
+>
+> **Amandemen R1.1 — 2026-12-11 (keputusan pemilik acara):** Fitur **Galeri Selfie Tamu & Momen Acara** (Change Request) **dilepas seluruhnya** untuk mencegah spam/abuse unggahan. Endpoint `/api/guest-photos`, penyimpanan foto, pembatas laju, dan UI galeri dihapus dari codebase; situs kembali ke **static export murni** tanpa server function (selaras addendum §1.2). Fitur dapat dihidupkan kembali dari riwayat git bila kelak dibutuhkan.
 
 ## 0. Document Purpose
 
@@ -313,7 +315,7 @@ Tamu dapat kembali ke bagian atas halaman dengan mudah setelah menggulir jauh, s
 
 ## 5. Non-Goals (Explicit)
 
-- **Kamera Selfie Tamu & Galeri Momen Acara (Change Request):** Tamu dapat mengetuk tombol **Ambil Foto Selfie** yang otomatis membuka kamera HP (`capture="user"`, disertai opsi kamera belakang), mengompresi foto di sisi klien, dan mengunggahnya otomatis ke **Galeri Momen Tamu** melalui endpoint `/api/guest-photos` (atau Cloudinary bila dikonfigurasi).
+- **Kamera Selfie Tamu & Galeri Momen Acara (Change Request — DILEPAS per Amandemen R1.1, 2026-12-11):** Tidak dirilis; keputusan pemilik untuk mencegah spam/abuse unggahan. Seluruh endpoint `/api/guest-photos`, penyimpanan, dan UI galeri telah dihapus dari codebase.
 - **Non-Goals tersisa:** galeri foto pre-wedding wajah asli pasangan, dasbor admin/QR check-in, live streaming, multi-bahasa, dan sakelar dark/light mode.
 
 ---
