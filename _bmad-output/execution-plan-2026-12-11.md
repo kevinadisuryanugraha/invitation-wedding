@@ -1,5 +1,12 @@
 # Rencana Eksekusi Menyeluruh — Undangan Shaila & Kevin (Pasca Revisi R1)
 
+> **Fix Jank Section Acara — SELESAI (2026-12-11, commit `8b4c4c5`, live):**
+> - Laporan pemilik: section "Dua Babak Busana Sakral" patah-patah saat digulir. Diagnosa berlapis via probe emulasi (Pixel 7 + CPU 4x, `scripts/scroll-jank-probe.mjs` + profil CPU):
+> - Akar masalah ditemukan: (1) scrub tween 3D memutar kartu besar tiap frame scroll → GPU re-raster; (2) kanvas WebGL `WorldStage3D` merender tanpa henti 60fps penuh layar di tier `high` (≥3 core — mayoritas HP modern); (3) animasi napas gambar + kelopak jalan terus tanpa henti.
+> - Fix (koreografi 3D tidak berubah): reveal sekali-jalan `once` menggantikan scrub untuk semua kartu section (tier `high` tetap dapat rotasi 3D di gerak masuk) · kanvas 3D 30fps + tanpa MSAA + pixel ratio 1.35 di layar sentuh · tier rebalance (≤4 core / ≤3GB → jalur ringan tanpa WebGL) · napas gambar `will-change` + pause saat di luar viewport · kelopak 32→20 / 14→10.
+> - Hasil emulasi: idle 98% → **3% frame lambat**; scroll tanpa animasi 15% (Lenis sehat, bukan biayanya). Sisa burst reveal = biaya komposit sekali-saat-kartu-masuk — divalidasi di HP fisik.
+> - Alat A/B di HP fisik: `/?notriggers=1` (tanpa animasi reveal) vs `/?nolenis=1` (tanpa smooth scroll) — bila masih ada jank, param ini menunjuk penyebabnya. E2E tetap **16/16 pass**.
+
 > **Status Eksekusi (2026-12-11, diperbarui):**
 > - Keputusan gerbang FINAL: **G1 = fitur galeri DILEPAS** (anti-spam, keputusan pemilik) — endpoint, storage, rate limit, dan UI galeri dihapus · **G2 = tidak berlaku lagi** (tidak ada unggahan) · **G3 = `*.vercel.app` dulu**, domain kustom pasca-acara.
 > - **Arsitektur kembali ke static export murni** (`output: "export"`) — sesuai janji addendum §1.2: nol server function, nol attack surface backend, nol biaya invocation.
