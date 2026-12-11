@@ -13,6 +13,12 @@
 > - E2E: **16/16 pass** (Pixel 7 + iPhone 13 WebKit): smoke alur inti + **nol overflow horizontal 320/360/430/480px** + mode `prefers-reduced-motion` ✅.
 > - Fix ikutan: WCAG 2.5.3 Label-in-Name (5 elemen), favicon SVG monogram S·K (error konsol hilang). Bukti: `_bmad-output/qa/lighthouse-mobile-2026-12-11.json`.
 > - **Sisa Fase 2 (butuh sumber daya nyata):** uji WA in-app + IG in-app (HP fisik), iOS Safari fisik, preview OG WhatsApp (butuh URL final), sign-off pasangan SM-5.
+>
+> **QA Produksi — SELESAI (2026-12-11, URL final `invitation-wedding-bay.vercel.app`):**
+> - Fix kritis terverifikasi & ter-deploy: `og:image`/`twitter:image` kini menunjuk domain final (sebelumnya domain tebakan → 404, preview WhatsApp kosong). Commit `0cc1930`, auto-deploy Vercel terverifikasi.
+> - Live check browser nyata: splash → **BUKA UNDANGAN** ✅ · teks "Bismillah" muncul ✅ · nama & tanggal ✅ · rekening BCA `1652775416` ✅ · 4 link Maps + Google Calendar ✅ · RSVP/Ucapan → `wa.me` dinamis via `window.open` saat submit (sesuai desain) ✅ · robots.txt & icon.svg 200 ✅.
+> - Bukti layar: `_bmad-output/qa/production-hero.png`.
+> - **Sisa manusiawi (pemilik):** kirim link ke diri sendiri di WhatsApp untuk melihat preview OG · buka link dari WhatsApp & Instagram di HP fisik · uji 1× di iOS Safari · **SM-5** sign-off pasangan.
 
 - **Tanggal:** 2026-12-11 (H-15 menuju hari-H, Sabtu 26 Desember 2026)
 - **Disusun:** Tim BMAD penuh — Mary (Analyst) · John (PM) · Sally (UX) · Winston (Architect) · Amelia (Dev)
