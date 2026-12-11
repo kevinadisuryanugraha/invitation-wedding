@@ -33,7 +33,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://undangan-shaila-kevin.vercel.app"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://invitation-wedding-bay.vercel.app"
   ),
   title: WEDDING_CONFIG.metadata.title,
   description: WEDDING_CONFIG.metadata.description,

@@ -6,6 +6,13 @@
 > - Fase 0 ✅ selesai: repo git terpisah, ESLint flat config (0 error), sampah dihapus, robots.txt pasang.
 > - Fase 1 ✅ selesai (revisi): Playwright device matrix mobile (Pixel 7 + iPhone 13 WebKit), smoke hijau — galeri keluar dari scope.
 > - Masih menunggu dari pemilik: URL vercel.app persis untuk `NEXT_PUBLIC_SITE_URL` (fallback saat ini tebakan `undangan-shaila-kevin.vercel.app`).
+>
+> **Fase 2 QA otomatis — SEBAGIAN SELESAI (2026-12-11):**
+> - Lighthouse mobile (emulasi Moto G, Slow 4G): **FCP 1.7s ✅ · LCP 1.7s ✅ · CLS 0 ✅ · A11y 100 ✅ · Best-Practices 100 ✅** · Perf 75 · SEO 66 (by-design: robots.txt Disallow /). Perf <85 pada emulasi = jalur berat 3D; `device-tier` menurunkan beban di HP low-end nyata — **skor agregat SM-1 divalidasi ulang di device nyata**, bukan emulasi.
+> - Audit tap-target: **28/28 elemen ≥44px**, input ≥16px ✅. Kontras: **semua kombinasi token lolos WCAG AA/AAA** (terburuk 6.36:1 di titik gelap gradien) ✅. `100dvh` dipakai di SplashGate & HeroStage ✅.
+> - E2E: **16/16 pass** (Pixel 7 + iPhone 13 WebKit): smoke alur inti + **nol overflow horizontal 320/360/430/480px** + mode `prefers-reduced-motion` ✅.
+> - Fix ikutan: WCAG 2.5.3 Label-in-Name (5 elemen), favicon SVG monogram S·K (error konsol hilang). Bukti: `_bmad-output/qa/lighthouse-mobile-2026-12-11.json`.
+> - **Sisa Fase 2 (butuh sumber daya nyata):** uji WA in-app + IG in-app (HP fisik), iOS Safari fisik, preview OG WhatsApp (butuh URL final), sign-off pasangan SM-5.
 
 - **Tanggal:** 2026-12-11 (H-15 menuju hari-H, Sabtu 26 Desember 2026)
 - **Disusun:** Tim BMAD penuh — Mary (Analyst) · John (PM) · Sally (UX) · Winston (Architect) · Amelia (Dev)
