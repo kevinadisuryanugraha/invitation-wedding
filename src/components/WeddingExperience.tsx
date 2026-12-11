@@ -16,6 +16,7 @@ import LoveLetterSection from "@/components/sections/LoveLetterSection";
 import MapsEmbedSection from "@/components/sections/MapsEmbedSection";
 import RsvpAndWishesSection from "@/components/sections/RsvpAndWishesSection";
 import DigitalEnvelopeAndMaps from "@/components/sections/DigitalEnvelopeAndMaps";
+import PenutupSection from "@/components/sections/PenutupSection";
 import AudioFloatingButton from "@/components/ui/AudioFloatingButton";
 import BackToTopButton from "@/components/ui/BackToTopButton";
 import Toast from "@/components/ui/Toast";
@@ -393,9 +394,10 @@ export default function WeddingExperience() {
         <EventsSection />
         <ProfileSection />
         <LoveLetterSection />
-        <MapsEmbedSection />
         <RsvpAndWishesSection />
         <DigitalEnvelopeAndMaps onShowToast={showToast} />
+        <MapsEmbedSection />
+        <PenutupSection onShowToast={showToast} />
       </main>
 
       <AudioFloatingButton
