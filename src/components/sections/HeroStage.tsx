@@ -178,7 +178,7 @@ export default function HeroStage({ tier }: HeroStageProps) {
 
       <a
         href="#countdown"
-        aria-label="Gulir ke hitungan mundur"
+        aria-label="Gulir ke Bawah ke hitungan mundur"
         className="relative z-40 mt-4 inline-flex min-h-[44px] flex-col items-center justify-center gap-1 px-4 text-xs uppercase tracking-[0.2em] text-[var(--primary-gold)] transition hover:text-[var(--primary-gold-bright)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold)]"
       >
         <span>Gulir ke Bawah</span>

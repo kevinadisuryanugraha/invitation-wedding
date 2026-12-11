@@ -303,7 +303,6 @@ export default function ProfileAndGallery() {
                     onClick={() => {
                       if (!dragStateRef.current.moved) scrollToSlide(idx);
                     }}
-                    aria-label={`Fokus pada ${scene.title}`}
                     className="block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--primary-gold-bright)]"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--surface-footer)]">
@@ -372,7 +371,7 @@ export default function ProfileAndGallery() {
               <button
                 key={scene.id}
                 type="button"
-                aria-label={`Pilih ${scene.title}`}
+                aria-label={`Pilih Babak ${idx + 1} — ${scene.title}`}
                 onClick={() => scrollToSlide(idx)}
                 className={`min-h-[44px] rounded-lg px-4 text-xs font-medium uppercase tracking-[0.14em] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)] ${
                   activeSlide === idx
