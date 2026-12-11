@@ -61,12 +61,10 @@ const PROBE = () => {
   out.duaLabel = info('p.uppercase.tracking-\\[0\\.24em\\]');
   out.duaH3 = info('h3.font-heading-section.text-2xl');
   out.btnCalendar = [...document.querySelectorAll('section:has(#akad) a[aria-label], section:has(#akad) button, section:has(#akad) a[href*="calendar"], section:has(#akad) a[href*="google"]')].filter(e => e.textContent.trim()).map(info);
-  out.galeriBtns = [...document.querySelectorAll('#galeri button')].filter(e => !e.textContent.trim()).map((el) => {
-    const r = el.getBoundingClientRect();
-    return { cls: el.className.slice(0, 50), w: Math.round(r.width), h: Math.round(r.height), x: Math.round(r.x), disabled: el.disabled };
-  });
-  out.babakDots = [...document.querySelectorAll('#galeri button.min-h-\\[44px\\]')].map(info);
-  out.slideTitle = info('#galeri figure figcaption h3');
+  out.petaTabs = [...document.querySelectorAll('#peta button[role="tab"]')].map(info);
+  out.suratPantun = [...document.querySelectorAll('#surat blockquote p')].map(info);
+  out.suratCard = info('#surat .rounded-3xl');
+  out.petaIframe = info('#peta iframe');
   out.brideName = info('#profil h3');
   out.rsvpToggleBtns = [...document.querySelectorAll('#hadir button[aria-pressed]')].map((el) => {
     const i = info(el);
@@ -96,7 +94,7 @@ for (const w of WIDTHS) {
   await page.getByRole("button", { name: /buka undangan/i }).click();
   await page.waitForTimeout(1200);
   const res = {};
-  for (const [label, sel] of [["hero", "#hero"], ["countdown", "#countdown"], ["events", "section:has(#akad)"], ["galeri", "#galeri"], ["profil", "#profil"], ["rsvp", "#hadir"], ["amplop", "#amplop"], ["lokasi", "#lokasi"], ["penutup", "#penutup"], ["ayat", "#ayat"]]) {
+  for (const [label, sel] of [["hero", "#hero"], ["countdown", "#countdown"], ["events", "section:has(#akad)"], ["surat", "#surat"], ["peta", "#peta"], ["profil", "#profil"], ["rsvp", "#hadir"], ["amplop", "#amplop"], ["lokasi", "#lokasi"], ["penutup", "#penutup"], ["ayat", "#ayat"]]) {
     await page.locator(sel).first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(80);
     Object.assign(res, await page.evaluate(PROBE));

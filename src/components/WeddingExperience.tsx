@@ -11,7 +11,9 @@ import SplashGate from "@/components/sections/SplashGate";
 import HeroStage from "@/components/sections/HeroStage";
 import CountdownAndAyat from "@/components/sections/CountdownAndAyat";
 import EventsSection from "@/components/sections/EventsSection";
-import ProfileAndGallery from "@/components/sections/ProfileAndGallery";
+import ProfileSection from "@/components/sections/ProfileSection";
+import LoveLetterSection from "@/components/sections/LoveLetterSection";
+import MapsEmbedSection from "@/components/sections/MapsEmbedSection";
 import RsvpAndWishesSection from "@/components/sections/RsvpAndWishesSection";
 import DigitalEnvelopeAndMaps from "@/components/sections/DigitalEnvelopeAndMaps";
 import AudioFloatingButton from "@/components/ui/AudioFloatingButton";
@@ -389,7 +391,9 @@ export default function WeddingExperience() {
         <HeroStage tier={tier} />
         <CountdownAndAyat />
         <EventsSection />
-        <ProfileAndGallery />
+        <ProfileSection />
+        <LoveLetterSection />
+        <MapsEmbedSection />
         <RsvpAndWishesSection />
         <DigitalEnvelopeAndMaps onShowToast={showToast} />
       </main>

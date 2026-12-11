@@ -69,41 +69,20 @@ export const WEDDING_CONFIG = {
     closingMessage:
       "Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu. Atas kehadiran dan doa restunya, kami mengucapkan terima kasih.",
   },
-  galleryScenes: [
-    {
-      id: "akad-scene",
-      title: "Babak I: Ijab Kabul Putih Suci",
-      caption:
-        "Di bawah cahaya pagi Masjid Jami' Ar-Raudhah, janji suci diikrarkan dengan balutan busana akad serba putih.",
-      image: "/images/scene-akad.jpg",
-      width: 1344,
-      height: 768,
-      alt: "Ilustrasi semi-realis karakter pengantin Shaila dan Kevin berbusana akad putih di dalam masjid bernuansa cahaya emas pagi",
-    },
-    {
-      id: "pendopo-scene",
-      title: "Babak II: Malam Agung Adat Jawa",
-      caption:
-        "Dalam keagungan beludru hitam berbordir emas, dua keluarga besar bersatu dalam hangatnya budaya Jawa.",
-      image: "/images/scene-pendopo.jpg",
-      width: 1344,
-      height: 768,
-      alt: "Ilustrasi semi-realis karakter pengantin Shaila dan Kevin berbusana adat Jawa beludru hitam emas di pendopo berhiaskan lentera dan melati",
-    },
-    {
-      id: "resepsi-portrait",
-      title: "Babak III: Sandingan Pangestu",
-      caption:
-        "Mengawali langkah rumah tangga sakinah, mawaddah, warahmah bersama restu keluarga di Kramat Jati.",
-      image: "/images/char-adat.jpg",
-      width: 896,
-      height: 1200,
-      alt: "Ilustrasi karakter pengantin dalam busana resepsi adat Jawa beskap dan kebaya beludru hitam berbordir emas",
-    },
-  ],
-  selfieGallery: {
-    maxFileSizeMb: 5,
-    maxDimensionPx: 1280,
+  loveLetter: {
+    greeting: "Assalamu'alaikum Warahmatullahi Wabarakatuh",
+    opening: "Bapak/Ibu/Saudara/i yang kami muliakan,",
+    paragraphs: [
+      "Perjalanan kami dimulai dari perkenalan yang sederhana: doa yang dipanjangkan, hati yang belajar sabar, serta restu dua keluarga yang menuntun kami tiba di gerbang yang suci ini.",
+      "Merupakan kehormatan dan kebahagiaan terbesar bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir, menyaksikan kami mengikrarkan janji suci, dan mendoakan awal langkah baru kami.",
+    ],
+    pantun: [
+      "Kembang melati harum mewangi,",
+      "ditaburi pula di sepanjang jalan.",
+      "Kami berdua menuju sakinah,",
+      "dengan restu Bapak/Ibu sekalian.",
+    ],
+    closing: "Kami yang berbahagia,",
   },
   audio: {
     src: "/audio/backsound.mp3",
