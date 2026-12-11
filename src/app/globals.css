@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+:root {
+  --primary-gold: #c9a84c;
+  --primary-gold-bright: #e3c878;
+  --primary-gold-dim: rgba(201, 168, 76, 0.25);
+  --primary-dark: #1a1206;
+  --surface-dark: #140d04;
+  --surface-elevated: #211608;
+  --surface-footer: #0d0702;
+  --accent-cream: #f5edd6;
+  --accent-maroon: #6b1a1a;
+  --white-soft: #fdfaf4;
+  --overlay-dark: rgba(0, 0, 0, 0.55);
+  --gold-grad-start: #b89236;
+  --gold-grad-end: #e3c878;
+}
+
+@layer base {
+  html {
+    background-color: var(--primary-dark);
+    color: var(--accent-cream);
+  }
+
+  body {
+    background-color: var(--primary-dark);
+    color: var(--accent-cream);
+    font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Prevent iOS Safari auto-zoom on form input focus */
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+
+  /* Restore pointer affordances cleared by CSS reset */
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+}
+
+.font-display-couple {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-heading-section {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.stage-perspective {
+  perspective: 1600px;
+  transform-style: preserve-3d;
+}
+
+.tunnel-perspective {
+  perspective: 1400px;
+  transform-style: preserve-3d;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.card-3d-wrap {
+  perspective: 1400px;
+}
+
+.card-3d-surface {
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (hover: hover) {
+  .card-3d-wrap:hover .card-3d-surface {
+    transform: translateY(-4px) rotateX(2.5deg) rotateY(-2.5deg);
+    box-shadow: 0 28px 70px -16px rgba(0, 0, 0, 0.72);
+  }
+}
+
+/* 3D Envelope Fold Flap */
+.envelope-3d-stage {
+  perspective: 1200px;
+}
+
+.envelope-flap-3d {
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+}
+
+.batik-parang-bg {
+  background-image: repeating-linear-gradient(
+    -38deg,
+    rgba(201, 168, 76, 0.055) 0px,
+    rgba(201, 168, 76, 0.055) 2px,
+    transparent 2px,
+    transparent 18px,
+    rgba(107, 26, 26, 0.09) 18px,
+    rgba(107, 26, 26, 0.09) 20px,
+    transparent 20px,
+    transparent 36px
+  );
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes character-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.012);
+  }
+}
+
+.animate-character-idle {
+  animation: character-breathe 6.4s ease-in-out infinite;
+}
+
+@keyframes petal-drift {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(38px, 105vh, 0) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal-fall {
+  animation-name: petal-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-character-idle,
+  .animate-petal-fall {
+    animation: none !important;
+  }
+  .card-3d-wrap:hover .card-3d-surface {
+    transform: none !important;
+  }
+  .envelope-flap-3d {
+    transition: none !important;
+  }
+}
