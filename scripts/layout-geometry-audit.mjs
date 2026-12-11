@@ -182,7 +182,7 @@ const COLLECT = (scopeSel) => {
 const SECTIONS = [
   ["hero", "#hero"], ["countdown", "#countdown"], ["ayat", "#ayat"],
   ["events", "section:has(#akad)"], ["profil", "#profil"], ["surat", "#surat"], ["peta", "#peta"],
-  ["rsvp", "#hadir"], ["amplop", "#amplop"], ["lokasi", "#lokasi"], ["penutup", "#penutup"],
+  ["rsvp", "#hadir"], ["amplop", "#amplop"], ["penutup", "#penutup"],
 ];
 
 const report = {};

@@ -38,6 +38,7 @@ export default function MapsEmbedSection() {
   };
 
   const venue = venues[activeVenue];
+  const landmark = activeVenue === "resepsi" ? resepsi.landmark : undefined;
 
   return (
     <section
@@ -100,6 +101,11 @@ export default function MapsEmbedSection() {
               <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--accent-cream)]/85">
                 {venue.address}
               </p>
+              {landmark ? (
+                <p className="mt-1 text-xs italic text-[var(--accent-cream)]/70">
+                  {landmark}
+                </p>
+              ) : null}
               <a
                 href={venue.mapsUrl}
                 target="_blank"

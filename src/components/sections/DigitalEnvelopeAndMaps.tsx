@@ -6,7 +6,6 @@ import {
   Copy,
   CreditCard,
   Gift,
-  MapPin,
   Share2,
 } from "lucide-react";
 import { WEDDING_CONFIG } from "@/config/wedding";
@@ -60,8 +59,6 @@ export default function DigitalEnvelopeAndMaps({
       onShowToast("Tautan undangan berhasil disalin!");
     }
   };
-
-  const { akad, resepsi } = WEDDING_CONFIG.events;
 
   return (
     <>
@@ -180,78 +177,6 @@ export default function DigitalEnvelopeAndMaps({
                 {envelopeOpen ? "Tutup Kartu Amplop" : "Buka Amplop Digital"}
               </span>
             </button>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="lokasi"
-        className="relative z-20 overflow-hidden bg-[var(--surface-dark)]/75 px-4 py-16 sm:px-8 sm:py-20"
-      >
-        <div className="stage-perspective mx-auto max-w-5xl">
-          <div className="text-center">
-            <p className="text-xs uppercase tracking-[0.26em] text-[var(--primary-gold)]">
-              Penunjuk Arah
-            </p>
-            <h2 className="mt-2 font-heading-section text-3xl font-medium text-[var(--accent-cream)] sm:text-4xl">
-              Lokasi Acara di Jakarta Timur
-            </h2>
-            <BatikParangDivider />
-          </div>
-
-          <div className="preserve-3d mt-8 grid gap-6 md:grid-cols-2">
-            <div
-              data-animate-wing="left"
-              className="flex flex-col rounded-3xl border border-[var(--primary-gold)]/35 bg-[var(--surface-elevated)]/95 p-6 sm:p-7"
-            >
-              <span className="text-xs uppercase tracking-[0.18em] text-[var(--primary-gold)]">
-                Titik 01: Akad Nikah ({akad.time})
-              </span>
-              <h3 className="mt-2 font-heading-section text-xl font-medium text-[var(--accent-cream)]">
-                {akad.venueName}
-              </h3>
-              <p className="mt-2 mb-5 text-sm leading-relaxed text-[var(--accent-cream)]/85">
-                {akad.address}
-              </p>
-              <a
-                href={akad.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
-              >
-                <MapPin aria-hidden="true" className="h-4 w-4" />
-                <span>Peta Akad Nikah</span>
-              </a>
-            </div>
-
-            <div
-              data-animate-wing="right"
-              className="flex flex-col rounded-3xl border border-[var(--primary-gold)]/35 bg-[var(--surface-elevated)]/95 p-6 sm:p-7"
-            >
-              <span className="text-xs uppercase tracking-[0.18em] text-[var(--primary-gold)]">
-                Titik 02: Resepsi ({resepsi.time})
-              </span>
-              <h3 className="mt-2 font-heading-section text-xl font-medium text-[var(--accent-cream)]">
-                {resepsi.venueName}
-              </h3>
-              {resepsi.landmark ? (
-                <p className="mt-1 text-xs italic text-[var(--accent-cream)]/70">
-                  {resepsi.landmark}
-                </p>
-              ) : null}
-              <p className="mt-2 mb-5 text-sm leading-relaxed text-[var(--accent-cream)]/85">
-                {resepsi.address}
-              </p>
-              <a
-                href={resepsi.mapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-auto inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
-              >
-                <MapPin aria-hidden="true" className="h-4 w-4" />
-                <span>Peta Rumah Resepsi</span>
-              </a>
-            </div>
           </div>
         </div>
       </section>

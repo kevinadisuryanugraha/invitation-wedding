@@ -75,8 +75,6 @@ const PROBE = () => {
   out.acctNumber = info('#amplop p.font-mono');
   out.acctCopyBtn = info('#amplop button.w-full');
   out.amplopToggle = info('#amplop button[aria-expanded]');
-  out.lokasiH3 = [...document.querySelectorAll('#lokasi h3')].map(info);
-  out.lokasiBtns = [...document.querySelectorAll('#lokasi a')].filter(e => e.textContent.trim()).map(info);
   out.footDate = info('#penutup p.mt-10');
   out.footShare = info('#penutup button');
   out.ayatAr = info('#ayat p[lang="ar"]');
@@ -94,7 +92,7 @@ for (const w of WIDTHS) {
   await page.getByRole("button", { name: /buka undangan/i }).click();
   await page.waitForTimeout(1200);
   const res = {};
-  for (const [label, sel] of [["hero", "#hero"], ["countdown", "#countdown"], ["events", "section:has(#akad)"], ["surat", "#surat"], ["peta", "#peta"], ["profil", "#profil"], ["rsvp", "#hadir"], ["amplop", "#amplop"], ["lokasi", "#lokasi"], ["penutup", "#penutup"], ["ayat", "#ayat"]]) {
+  for (const [label, sel] of [["hero", "#hero"], ["countdown", "#countdown"], ["events", "section:has(#akad)"], ["surat", "#surat"], ["peta", "#peta"], ["profil", "#profil"], ["rsvp", "#hadir"], ["amplop", "#amplop"], ["penutup", "#penutup"], ["ayat", "#ayat"]]) {
     await page.locator(sel).first().scrollIntoViewIfNeeded();
     await page.waitForTimeout(80);
     Object.assign(res, await page.evaluate(PROBE));

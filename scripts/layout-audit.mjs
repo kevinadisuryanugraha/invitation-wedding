@@ -51,7 +51,6 @@ const SECTIONS = [
   ["peta", "#peta"],
   ["rsvp", "#hadir"],
   ["amplop", "#amplop"],
-  ["lokasi", "#lokasi"],
   ["penutup", "#penutup"],
 ];
 
