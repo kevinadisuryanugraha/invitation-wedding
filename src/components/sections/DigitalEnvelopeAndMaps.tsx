@@ -202,7 +202,7 @@ export default function DigitalEnvelopeAndMaps({
           <div className="preserve-3d mt-8 grid gap-6 md:grid-cols-2">
             <div
               data-animate-wing="left"
-              className="rounded-3xl border border-[var(--primary-gold)]/35 bg-[var(--surface-elevated)]/95 p-6 sm:p-7"
+              className="flex flex-col rounded-3xl border border-[var(--primary-gold)]/35 bg-[var(--surface-elevated)]/95 p-6 sm:p-7"
             >
               <span className="text-xs uppercase tracking-[0.18em] text-[var(--primary-gold)]">
                 Titik 01: Akad Nikah ({akad.time})
@@ -210,14 +210,14 @@ export default function DigitalEnvelopeAndMaps({
               <h3 className="mt-2 font-heading-section text-xl font-medium text-[var(--accent-cream)]">
                 {akad.venueName}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--accent-cream)]/85">
+              <p className="mt-2 mb-5 text-sm leading-relaxed text-[var(--accent-cream)]/85">
                 {akad.address}
               </p>
               <a
                 href={akad.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
+                className="mt-auto inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
               >
                 <MapPin aria-hidden="true" className="h-4 w-4" />
                 <span>Peta Akad Nikah</span>
@@ -226,22 +226,27 @@ export default function DigitalEnvelopeAndMaps({
 
             <div
               data-animate-wing="right"
-              className="rounded-3xl border border-[var(--primary-gold)]/35 bg-[var(--surface-elevated)]/95 p-6 sm:p-7"
+              className="flex flex-col rounded-3xl border border-[var(--primary-gold)]/35 bg-[var(--surface-elevated)]/95 p-6 sm:p-7"
             >
               <span className="text-xs uppercase tracking-[0.18em] text-[var(--primary-gold)]">
                 Titik 02: Resepsi ({resepsi.time})
               </span>
               <h3 className="mt-2 font-heading-section text-xl font-medium text-[var(--accent-cream)]">
-                {resepsi.venueName} ({resepsi.landmark})
+                {resepsi.venueName}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--accent-cream)]/85">
+              {resepsi.landmark ? (
+                <p className="mt-1 text-xs italic text-[var(--accent-cream)]/70">
+                  {resepsi.landmark}
+                </p>
+              ) : null}
+              <p className="mt-2 mb-5 text-sm leading-relaxed text-[var(--accent-cream)]/85">
                 {resepsi.address}
               </p>
               <a
                 href={resepsi.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-5 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
+                className="mt-auto inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-[var(--primary-gold)]/60 bg-[var(--surface-dark)] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary-gold-bright)] transition hover:bg-[var(--primary-gold)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary-gold-bright)]"
               >
                 <MapPin aria-hidden="true" className="h-4 w-4" />
                 <span>Peta Rumah Resepsi</span>
