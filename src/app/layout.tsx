@@ -56,7 +56,7 @@ export const metadata: Metadata = {
         url: WEDDING_CONFIG.metadata.ogImage,
         width: 1200,
         height: 630,
-        alt: "Ilustrasi Karakter Pengantin Adat Jawa Shaila & Kevin",
+        alt: "Ilustrasi Karakter Pengantin Shaila & Kevin",
       },
     ],
   },

@@ -186,7 +186,7 @@ export default function SplashGate({
 
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-[var(--accent-cream)]/85">
               Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i
-              untuk menghadiri hari bahagia pernikahan adat Jawa kami.
+              untuk menghadiri hari bahagia pernikahan kami.
             </p>
 
             <button

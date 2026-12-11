@@ -131,7 +131,7 @@ export default function EventsSection() {
 
               <div>
                 <span className="inline-block rounded-md border border-[var(--primary-gold)]/40 bg-[var(--accent-maroon)]/65 px-3 py-1 text-[10px] uppercase tracking-[0.12em] text-[var(--primary-gold-bright)] sm:text-xs sm:tracking-[0.18em]">
-                  Acara II: Busana Adat Jawa
+                  Acara II: Busana Beludru Emas
                 </span>
 
                 <h3 className="mt-4 font-display-couple text-4xl italic font-semibold text-[var(--primary-gold-bright)]">
@@ -208,7 +208,7 @@ export default function EventsSection() {
             <div className="overflow-hidden rounded-2xl border border-[var(--primary-gold)]/45 bg-[var(--primary-dark)] p-1.5 shadow-xl">
               <img
                 src="/images/char-adat.jpg"
-                alt="Ilustrasi anime-editorial karakter pengantin Shaila dan Kevin mengenakan busana adat Jawa beludru hitam berbordir emas"
+                alt="Ilustrasi anime-editorial karakter pengantin Shaila dan Kevin mengenakan busana beludru hitam berbordir emas"
                 width={896}
                 height={1200}
                 loading="lazy"
@@ -225,7 +225,7 @@ export default function EventsSection() {
               Dua Babak Busana Sakral
             </p>
             <h3 className="mt-2 font-heading-section text-2xl font-medium text-[var(--accent-cream)] sm:text-3xl">
-              Akad Putih Suci &amp; Adat Jawa Beludru Emas
+              Akad Putih Suci &amp; Beludru Emas
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-[var(--accent-cream)]/85 sm:text-base">
               Dari kesucian busana akad serba putih hingga keagungan beskap dan

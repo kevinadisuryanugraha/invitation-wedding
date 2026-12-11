@@ -12,7 +12,7 @@ interface PenutupSectionProps {
 export default function PenutupSection({ onShowToast }: PenutupSectionProps) {
   const handleShare = async () => {
     const shareUrl = typeof window !== "undefined" ? window.location.href : "";
-    const shareText = `Bismillah. Kami mengundang Bapak/Ibu/Saudara/i hadir pada pernikahan adat Jawa ${WEDDING_CONFIG.couple.fullOrder} (${WEDDING_CONFIG.date.fullFormatted}).`;
+    const shareText = `Bismillah. Kami mengundang Bapak/Ibu/Saudara/i hadir pada pernikahan ${WEDDING_CONFIG.couple.fullOrder} (${WEDDING_CONFIG.date.fullFormatted}).`;
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {

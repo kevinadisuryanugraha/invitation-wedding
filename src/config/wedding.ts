@@ -91,7 +91,7 @@ export const WEDDING_CONFIG = {
   metadata: {
     title: "Undangan Pernikahan Shaila & Kevin | 26 Desember 2026",
     description:
-      "Bismillah. Kami mengundang Anda hadir dalam pernikahan adat Jawa Shaila Agustin Safitri & Kevin Adisurya Nugraha pada Sabtu, 26 Desember 2026 di Jakarta Timur.",
+      "Bismillah. Kami mengundang Anda hadir dalam pernikahan Shaila Agustin Safitri & Kevin Adisurya Nugraha pada Sabtu, 26 Desember 2026 di Jakarta Timur.",
     ogImage: "/images/og-banner.jpg",
   },
 } as const;

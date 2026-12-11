@@ -117,7 +117,7 @@ export default function HeroStage({ tier }: HeroStageProps) {
             style={{ transform: "translateZ(24px)" }}
           >
             <p className="text-xs font-medium uppercase tracking-[0.28em] text-[var(--primary-gold)]">
-              Undangan Pernikahan Adat Jawa
+              Undangan Pernikahan
             </p>
 
             <AksaraJawaOrnament className="mt-3 h-7 w-44 text-[var(--primary-gold)]/90" />
