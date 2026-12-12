@@ -9,6 +9,14 @@ updated: 2026-12-11
 
 > **Revisi R1 — 2026-12-11 (keputusan pemilik acara):** Target perangkat dipersempit dari *semua perangkat* menjadi **mobile phone only** — ponsel Android & iOS, termasuk *in-app browser* WhatsApp dan Instagram. Desktop/laptop keluar dari jaminan kualitas: halaman tetap dapat diakses dengan *graceful degradation* tanpa anggaran QA desktop. Seluruh FR/NFR/SM yang menyebut desktop/laptop/viewport di atas 480px telah disesuaikan pada revisi ini.
 >
+> **Amandemen R1.5 — 2026-12-11 (keputusan pemilik acara):** Section **Rangkaian Acara** dan **Peta Interaktif** yang redundan digabung menjadi **satu section terpadu**: kartu Acara kini ringkas (tanggal, waktu, venue & landmark — alamat lengkap tidak duplikat), diikuti showcase dua gambar karakter + tombol kalender, lalu modul **Peta Interaktif bertab** (Akad/Resepsi) sebagai satu-satunya sumber alamat lengkap & navigasi ("Buka di Google Maps"). Komponen `MapsEmbedSection.tsx` dihapus; anchor `/#peta`, `/#akad`, `/#resepsi` dipertahankan.
+>
+> **Amandemen R1.4 — 2026-12-11 (keputusan pemilik acara):** Blok teks showcase busana ("**Dua Babak Busana Sakral**", "**Akad Putih Suci & Beludru Emas**", dan paragraf deskripsinya) dihapus. Dua gambar karakter menjadi panel visual penuh berdampingan; tombol **Google Calendar** & **Unduh .ICS** dipertahankan, kini terpusat di bawah panel gambar.
+>
+> **Amandemen R1.3 — 2026-12-11 (keputusan pemilik acara):** Nama pemilik rekening amplop digital diubah dari *Kevin & Shaila* menjadi **Shaila Agustin Safitri** (FR Amplop Digital & A-3 disesuaikan).
+>
+> **Amandemen R1.2 — 2026-12-11 (keputusan pemilik acara):** Nama **wali nikah** dihapus dari tampilan **Detail Akad Nikah** (FR-8). Silsilah orang tua tetap tampil pada **Profil Pasangan & Orang Tua**. Catatan persetujuan historis pada §0 Status Dokumen tetap sebagai riwayat.
+>
 > **Amandemen R1.1 — 2026-12-11 (keputusan pemilik acara):** Fitur **Galeri Selfie Tamu & Momen Acara** (Change Request) **dilepas seluruhnya** untuk mencegah spam/abuse unggahan. Endpoint `/api/guest-photos`, penyimpanan foto, pembatas laju, dan UI galeri dihapus dari codebase; situs kembali ke **static export murni** tanpa server function (selaras addendum §1.2). Fitur dapat dihidupkan kembali dari riwayat git bila kelak dibutuhkan.
 
 ## 0. Document Purpose
@@ -105,7 +113,7 @@ Istilah berikut mengikat seluruh dokumen PRD, dokumen UX, arsitektur, dan implem
   - **Karakter Adat Jawa** — Pasangan mengenakan busana Resepsi Adat Jawa (pria: beskap beludru hitam berbordir emas, blangkon cokelat keemasan, kain batik parang cokelat keemasan; wanita: kebaya beludru hitam berbordir emas, hijab hitam, buket mawar & anggrek putih).
 - **Audio Gamelan** — Musik latar instrumental gamelan Jawa yang baru diputar setelah interaksi pengguna (ketukan tombol **Buka Undangan**) dan dapat dimatikan/dinyalakan kapan saja via **Kontrol Audio Melayang**.
 - **Kontrol Audio Melayang** — Tombol persisten di sudut kanan bawah viewport untuk menjeda/memutar **Audio Gamelan**.
-- **Detail Akad Nikah** — Bagian informasi sakral ijab kabul berisi tanggal, waktu WIB, lokasi (**Masjid Jami' Ar-Raudhah**), nama wali nikah, serta tombol **Buka Google Maps**.
+- **Detail Akad Nikah** — Bagian informasi sakral ijab kabul berisi tanggal, waktu WIB, lokasi (**Masjid Jami' Ar-Raudhah**), serta tombol **Buka Google Maps**.
 - **Detail Resepsi** — Bagian informasi syukuran/resepsi pernikahan berisi tanggal, waktu WIB, alamat lengkap rumah (**Rumah Nomor 56, Jl. Penggilingan Baru Gg. Blaum (Tempe Pak Robi), RT.11/RW.3, Kel. Dukuh, Kec. Kramat Jati, Kota Jakarta Timur, DKI Jakarta 13550**), tampilan **Karakter Adat Jawa**, dan tombol **Buka Google Maps** (`https://maps.app.goo.gl/2yqhz7Ez4P769ExE9`).
 - **Formulir RSVP** — Formulir kehadiran sisi klien (*client-side*) berisi nama tamu, status kehadiran (Hadir / Tidak Hadir), dan jumlah tamu yang mengarahkan ke **Tautan Deeplink WhatsApp** tujuan `089616682955`.
 - **Formulir Ucapan & Doa** — Formulir sisi klien berisi nama pengirim dan teks doa/ucapan yang mengarahkan ke **Tautan Deeplink WhatsApp** tujuan `089616682955`.
@@ -208,7 +216,7 @@ Tamu dapat membaca nama lengkap kedua mempelai dan kedua pasang orang tua secara
 #### FR-8: Detail Akad Nikah, Detail Resepsi & Peta Lokasi
 Tamu dapat melihat jadwal, alamat lengkap, dan membuka aplikasi peta untuk kedua lokasi acara dalam satu ketukan.
 - **Consequences (testable):**
-  - Kartu **Detail Akad Nikah** menampilkan tanggal acara (**Sabtu, 26 Desember 2026**), jam WIB, nama tempat (**Masjid Jami' Ar-Raudhah, RT.10/RW.3, Dukuh, Kec. Kramat Jati, Kota Jakarta Timur, DKI Jakarta 13550**), nama wali nikah (**Bpk. Darnawi** — rekomendasi Tim BMAD), serta tombol **Buka Google Maps** yang mengarah ke `https://maps.app.goo.gl/f6HbsQFm85k1mJ7YA`.
+  - Kartu **Detail Akad Nikah** menampilkan tanggal acara (**Sabtu, 26 Desember 2026**), jam WIB, nama tempat (**Masjid Jami' Ar-Raudhah, RT.10/RW.3, Dukuh, Kec. Kramat Jati, Kota Jakarta Timur, DKI Jakarta 13550**), serta tombol **Buka Google Maps** yang mengarah ke `https://maps.app.goo.gl/f6HbsQFm85k1mJ7YA`.
   - Kartu **Detail Resepsi** menampilkan tanggal acara (**Sabtu, 26 Desember 2026**), jam WIB, alamat lengkap (**Rumah Nomor 56, Jl. Penggilingan Baru Gg. Blaum (Tempe Pak Robi), RT.11/RW.3, Kel. Dukuh, Kec. Kramat Jati, Kota Jakarta Timur, DKI Jakarta 13550**), serta tombol **Buka Google Maps** yang mengarah ke `https://maps.app.goo.gl/2yqhz7Ez4P769ExE9`.
   - Bagian **Lokasi & Peta** merangkum kedua titik lokasi dengan tautan `target="_blank" rel="noopener noreferrer"` yang membuka aplikasi Google Maps bawaan di Android/iOS tanpa galat 404.
 
@@ -256,7 +264,7 @@ Tamu dapat menuliskan nama dan pesan doa/ucapan restu, lalu mengirimkannya ke Wh
 #### FR-12: Kartu Amplop Digital & Salin Nomor Rekening BCA
 Tamu dapat membuka kartu **Amplop Digital** dan menyalin nomor rekening **BCA `1652775416`** ke papan klip (*clipboard*) dengan satu ketukan.
 - **Consequences (testable):**
-  - Kartu menampilkan nama bank (**Bank BCA**), nomor rekening (**`1652775416`**) dalam tipografi kontras tinggi dan mudah dibaca, serta nama pemilik rekening (**Kevin & Shaila**).
+  - Kartu menampilkan nama bank (**Bank BCA**), nomor rekening (**`1652775416`**) dalam tipografi kontras tinggi dan mudah dibaca, serta nama pemilik rekening (**Shaila Agustin Safitri**).
   - Mengetuk **Salin Nomor Rekening** menyalin string angka bersih `1652775416` (tanpa spasi/tanda hubung) ke *clipboard* di Android Chrome dan iOS Safari, lalu menampilkan notifikasi *toast* **"Nomor berhasil disalin!"** selama ± 2 detik.
   - Tersedia mekanisme *fallback* salin apabila `navigator.clipboard` dibatasi oleh *in-app browser* atau konteks non-HTTPS lokal.
 
@@ -290,7 +298,7 @@ Tamu dapat kembali ke bagian atas halaman dengan mudah setelah menggulir jauh, s
   2. `Hero Stage` — Nama **Shaila & Kevin**, tanggal pernikahan, **Karakter Akad Putih-Putih**, **Lapisan 3D Ambien**, melati jatuh.
   3. `Countdown Timer` — Hitung mundur real-time WIB (`Hari : Jam : Menit : Detik`).
   4. `Kutipan Ayat Suci` — Q.S. Ar-Rum: 21 (teks Arab & terjemahan resmi Kemenag RI) berbingkai kawung.
-  5. `Detail Akad Nikah` (`/#akad`) — Tanggal, waktu WIB, Masjid Jami' Ar-Raudhah, wali nikah, tombol Maps & Kalender.
+  5. `Detail Akad Nikah` (`/#akad`) — Tanggal, waktu WIB, Masjid Jami' Ar-Raudhah, tombol Maps & Kalender.
   6. `Detail Resepsi` (`/#resepsi`) — Tanggal, waktu WIB, alamat rumah Kramat Jati, **Karakter Adat Jawa**, tombol Maps.
   7. `Profil Pasangan & Orang Tua` — Shaila binti Bpk. Darnawi & Ibu Suniti; Kevin bin Bpk. Tomi Hermanto & Ibu Ati Nurhayati.
   8. `Galeri Karakter / Adegan` — 2–3 adegan ilustrasi cerita pertemuan/prosesi adat tanpa wajah asli (*horizontal scroll/carousel*).
@@ -369,5 +377,5 @@ Seluruh pertanyaan pemblokir utama telah dikonfirmasi oleh Pasangan (**26 Desemb
 
 - **A-1 (§4.4):** Tanggal acara dikunci ke **Sabtu, 26 Desember 2026** (`2026-12-26T08:00:00+07:00`); jam pelaksanaan sementara menggunakan standar WIB (Akad 08.00–10.00 WIB, Resepsi 11.00–15.00 WIB) di **Berkas Konfigurasi Acara** (`src/config/wedding.ts`).
 - **A-2 (§4.4):** Sesuai persetujuan rekomendasi Tim BMAD, wali nikah tercantum sebagai **Bpk. Darnawi** dan urutan penulisan utama adalah **Shaila & Kevin**.
-- **A-3 (§4.6):** Pemilik rekening **BCA `1652775416`** tercantum atas nama **Kevin & Shaila**.
+- **A-3 (§4.6):** Pemilik rekening **BCA `1652775416`** tercantum atas nama **Shaila Agustin Safitri** (Amandemen R1.3; sebelumnya *Kevin & Shaila*).
 - **A-4 (§4.3):** Gaya ilustrasi **Karakter Pasangan Tanpa Wajah Asli** menggunakan gaya **semi-realis / anime-editorial** tanpa foto wajah asli manusia.

@@ -13,7 +13,6 @@ import CountdownAndAyat from "@/components/sections/CountdownAndAyat";
 import EventsSection from "@/components/sections/EventsSection";
 import ProfileSection from "@/components/sections/ProfileSection";
 import LoveLetterSection from "@/components/sections/LoveLetterSection";
-import MapsEmbedSection from "@/components/sections/MapsEmbedSection";
 import RsvpAndWishesSection from "@/components/sections/RsvpAndWishesSection";
 import DigitalEnvelopeAndMaps from "@/components/sections/DigitalEnvelopeAndMaps";
 import PenutupSection from "@/components/sections/PenutupSection";
@@ -396,7 +395,6 @@ export default function WeddingExperience() {
         <LoveLetterSection />
         <RsvpAndWishesSection />
         <DigitalEnvelopeAndMaps onShowToast={showToast} />
-        <MapsEmbedSection />
         <PenutupSection onShowToast={showToast} />
       </main>
 

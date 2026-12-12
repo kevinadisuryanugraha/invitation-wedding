@@ -34,7 +34,6 @@ export const WEDDING_CONFIG = {
       venueName: "Masjid Jami' Ar-Raudhah",
       address:
         "RT.10/RW.3, Kel. Dukuh, Kec. Kramat Jati, Kota Jakarta Timur, DKI Jakarta 13550",
-      waliNikah: "Bpk. Darnawi",
       mapsUrl: "https://maps.app.goo.gl/f6HbsQFm85k1mJ7YA",
     },
     resepsi: {
@@ -55,7 +54,7 @@ export const WEDDING_CONFIG = {
   bank: {
     bankName: "Bank BCA",
     accountNumber: "1652775416",
-    accountHolder: "Kevin & Shaila",
+    accountHolder: "Shaila Agustin Safitri",
   },
   sacredContent: {
     bismillahLatin: "Bismillahirrahmanirrahim",

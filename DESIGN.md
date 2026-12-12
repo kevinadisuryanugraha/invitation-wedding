@@ -7,7 +7,7 @@ Pengalaman undangan digital satu halaman untuk pernikahan adat Jawa **Shaila Agu
 ## 2. Liveliness Dials
 
 - **ENERGY: 3 (Ceremonial Editorial)** — Gerbang *Splash* terbelah saat dibuka, panggung utama 5-lapisan 3D, serta kontras dramatis antara latar malam Jawa (`#1A1206`) dan lembaran krem sutra (`#F5EDD6`).
-- **RHYTHM: 3 (Varied Composition)** — Setiap bagian berganti komposisi sesuai fungsi kontennya: panggung *split* hero, deret hitung mundur, kartu ayat sutra, dua kartu jadwal + *showcase* asimetris busana adat, silsilah keluarga berpasangan, galeri horizontal *snap-center*, modul kamera selfie + grid foto tamu, dua formulir WhatsApp sejajar, amplop interaktif terpusat, dua kartu lokasi, dan penutup simetris.
+- **RHYTHM: 3 (Varied Composition)** — Setiap bagian berganti komposisi sesuai fungsi kontennya: panggung *split* hero, deret hitung mundur, kartu ayat sutra, satu section terpadu acara (dua kartu jadwal ringkas + dua panel gambar busana berdampingan + peta interaktif bertab), silsilah keluarga berpasangan, surat pengantin, dua formulir WhatsApp sejajar, amplop interaktif terpusat, dan penutup simetris.
 - **MOTION: 3 (Scroll-Choreographed, No Endless Icon Loops)** — Digerakkan oleh GSAP `ScrollTrigger` + `Lenis` + 1 kanvas WebGL Three.js terisolasi untuk lentera teplok emas, dengan *fallback* otomatis untuk `prefers-reduced-motion: reduce` dan perangkat memori rendah, serta bebas animasi *pulse*/*bounce* tak berujung pada ikon UI.
 
 ## 3. Core Color System (3 Core Colors + 1 Accent)
